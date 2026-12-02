@@ -1,0 +1,59 @@
+:root[data-theme="light"], #root[data-theme="light"], .theme-reveal-fallback[data-theme="light"] {
+  color-scheme: light;
+  --app-window: rgb(243 243 241);
+  --app-window-low: rgb(248 248 247);
+  --app-window-tint: rgb(229 229 226);
+  --app-sidebar: rgb(243 243 241);
+  --app-content: rgb(255 255 255);
+  --app-peek: rgb(250 250 249);
+  --app-peek-low: rgb(246 246 244);
+  --app-peek-tint: rgb(241 241 238);
+  --settings-backdrop: rgb(247 247 246);
+  --settings-panel: rgb(255 255 255);
+  --settings-surface: rgb(245 245 243);
+  --settings-hover: rgb(237 237 235);
+  --settings-selected: rgb(232 232 230);
+  --settings-border: rgb(222 222 219);
+  --app-text: rgb(31 31 30);
+  --app-muted: rgb(101 101 98);
+  --app-icon: rgb(72 72 69);
+  --app-focus: rgb(119 119 114);
+  --shell-card-fill: rgba(255,255,255,0.7);
+  --shell-hover: rgba(0,0,0,0.06);
+  --shell-pressed: rgba(0,0,0,0.1);
+  --settings-overlay: rgba(18,18,18,0.18);
+  --settings-focus-glow: rgba(90,90,90,0.17);
+  --settings-control-shadow: 0 1px 2px rgba(0,0,0,0.06);
+  --settings-shadow: 0 24px 72px rgba(0,0,0,0.16), 0 4px 16px rgba(0,0,0,0.08);
+  --peek-shadow: 0 6px 20px rgba(0,0,0,0.18);
+}
+
+:root[data-theme="dark"], #root[data-theme="dark"], .theme-reveal-fallback[data-theme="dark"] {
+  color-scheme: dark;
+  --app-window: rgb(29 29 28);
+  --app-window-low: rgb(33 33 32);
+  --app-window-tint: rgb(24 24 23);
+  --app-sidebar: rgb(29 29 28);
+  --app-content: rgb(16 16 16);
+  --app-peek: rgb(36 36 34);
+  --app-peek-low: rgb(41 41 39);
+  --app-peek-tint: rgb(53 53 50);
+  --settings-backdrop: rgb(30 30 29);
+  --settings-panel: rgb(23 23 22);
+  --settings-surface: rgb(39 39 37);
+  --settings-hover: rgb(49 49 47);
+  --settings-selected: rgb(55 55 53);
+  --settings-border: rgb(62 62 59);
+  --app-text: rgb(237 237 235);
+  --app-muted: rgb(166 166 162);
+  --app-icon: rgb(203 203 198);
+  --app-focus: rgb(175 175 168);
+  --shell-card-fill: rgba(18,18,18,0.5);
+  --shell-hover: rgba(255,255,255,0.1);
+  --shell-pressed: rgba(255,255,255,0.18);
+  --settings-overlay: rgba(0,0,0,0.38);
+  --settings-focus-glow: rgba(210,210,210,0.13);
+  --settings-control-shadow: 0 1px 2px rgba(0,0,0,0.24);
+  --settings-shadow: 0 24px 72px rgba(0,0,0,0.4), 0 4px 16px rgba(0,0,0,0.24);
+  --peek-shadow: 0 6px 20px rgba(0,0,0,0.5);
+}

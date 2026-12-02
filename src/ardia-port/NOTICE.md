@@ -1,0 +1,27 @@
+# Ardia source attribution
+
+This adaptation is derived only from the local Ardia source tree at `src/referencia/ardia/`, revision `d26533d8032b5440f7a8737bc58b603c65a4d96d`. The reference tree remains unchanged. The repository's GPL-3.0-or-later license is preserved in `src/ardia-port/LICENSE`; icon-set attributions and license texts accompany the generated symbol art in `src/ardia-port/THIRD_PARTY_NOTICES.txt`.
+
+The shell follows the source chain `apps/browser/src/App.tsx` → `components/window/SidebarDock.tsx` → `components/window/usePeek.ts` / `dockMotion.ts` / `cardFrame.ts`. Its Web fallback material and grain generator are adapted from `packages/demo/src/shims/web/gl/Vibrancy.tsx`, `material.ts`, and `themeSwatch.ts`. The default theme's grain opacity comes from `components/ui/tokens.ts` (`0.006` dark, `0.05` light). Geometry comes from `crates/ardia-ui/src/window/layout.rs`, `crates/ardia-theme/src/layout.rs`, and the browser `cardFrame` path. The control uses Ardia's generated `sidebar.left` artwork (layer 277 and regular fit in `packages/demo/src/shims/web/symbols/data.ts`) and the source SVG transform rules from `symbols/render.ts`.
+
+Responsibility is split across `WindowChrome`, `WindowBackdrop`, `SidebarDock`, `SidebarPeek`, `SidebarToggle`, `layout`, `motion`, `tokens`, and `useSidebarPeek`. The browser surfaces stay empty. The native window is decorated by Windows/Linux so the operating system retains its titlebar operations, maximize/restore, close and resize. There are no HTML window controls. The window's empty title removes app text from that native titlebar.
+
+## Platform differences
+
+- The referenced browser's Windows/Linux path is its shared Web UI. It draws the Web `Vibrancy` fallback; it does not request the macOS-only GPUI `LiquidGlass` treatment. Tauri therefore does not enable Mica for this port. Tauri/WebKitGTK does not expose the GPUI Wayland blur-protocol hook; on Wayland, native blur is unavailable through this integration. X11 transparency depends on the compositor. Native decorations, shadows and resize affordances remain OS/compositor-managed.
+- Ardia's screen-wide cursor watcher is compiled only for macOS. Windows/Linux use in-window pointer events and the edge strip. The Tauri port uses root-captured WebView pointer events, the 3 px edge, 24 px edge reach, a 40 px hold tolerance, delayed close, focus deferral/recheck, and retargetable motion. As with Ardia's Windows/Linux path, it cannot detect a pointer that crosses a screen edge outside the app window.
+- Ardia's full native titlebar treatment, per-look GPUI backdrop-gradient interpolation, multi-window state, overlay-specific holds, right-side layouts, Arc sidebar mode, and page/tab features are outside the requested blank left-sidebar shell. Native titlebar decorations preserve OS controls but their exact layout is intentionally owned by the OS.
+
+The source defines a 200 ms Peek close delay, followed by a separate 150 ms hide animation. Peek show is 150 ms ease-out. Dock slide is 200 ms cubic-bezier `(0.42, 0, 0.58, 1)`. Each new animation starts from the sampled in-flight value. Resizing the dock changes its width continuously while the content card remains fixed during Peek. The light and dark content-card fills match the source theme roles (`lightRoles.card` and `darkRoles.card`).
+
+## Sidebar toggle availability adaptation
+
+Ardia places `SidebarHeaderTools` in the sidebar header. The requested Neura behavior instead keeps one unchanged Ardia `SidebarToggle` as a sibling of `SidebarDock`, anchored to the leading edge of the visible content card. It follows the card while the dock slides or resizes; while Peek overlaps that edge, the toggle sits just beyond Peek's trailing edge at a higher stacking level. Thus it remains outside both sidebars and directly reopens the anchored dock without duplicate controls or symbol changes.
+
+The Peek regression came from disarming edge activation whenever the dock became hidden, which rejected the first pointer entry, and from the close timer ignoring the native edge and 3 px strip as active hold sources. The port now allows the first edge entry and keeps Peek open while either edge source or the pointer hold area remains active. The source 3 px strip, 200 ms close delay, and 150 ms in/out timings remain unchanged.
+
+The Neura light/dark RGB palette values and system-setting UI are new independent work. The Ardia Web material blend and two-stop Display-P3 gradient remain in place; centralized neutral tint tokens replace the former pink window tint and Peek tint. The light and dark material base tones were calibrated to these palettes. Card alpha, material blending alpha, and grain opacity remain the verified Ardia values.
+
+## Validation status
+
+The TypeScript/Vite production build, Tauri Rust `cargo check` and `cargo build`, and all 18 automated geometry, state, motion, palette, icon, search, reveal, startup, settings-control, and sidebar-toggle tests pass. One jsdom/React integration test exercises the actual toggle DOM and first-edge Peek event. The theme reveal uses the View Transition snapshot when supported; its independent no-View-Transitions fallback keeps old and new snapshots and expands the new snapshot from the interaction point. Interactive desktop visual checks have not been run for this correction, so no screenshot comparison is claimed. No Linux Wayland/X11/Hyprland runtime was available. Pixel identity on those systems is not claimed.

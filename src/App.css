@@ -1,0 +1,151 @@
+@import "./features/theme/palettes.css";
+
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
+html, body { background: transparent; }
+button { font: inherit; }
+
+.ardia-window {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-width: 500px;
+  min-height: 300px;
+  overflow: hidden;
+  background: transparent;
+  isolation: isolate;
+  user-select: none;
+}
+
+.ardia-backdrop { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
+.ardia-vibrancy { position: absolute; inset: 0; background-color: var(--app-window); }
+.ardia-vibrancy.is-peek { background-color: var(--app-peek); }
+.ardia-film-grain { position: absolute; inset: 0; background-size: 128px 128px; image-rendering: pixelated; }
+
+.ardia-sidebar {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  overflow: visible;
+  background: transparent;
+  will-change: left;
+}
+.ardia-sidebar.is-peeking {
+  z-index: 4;
+  overflow: hidden;
+  background: var(--app-peek);
+  box-shadow: var(--peek-shadow);
+}
+.ardia-peek-backdrop { position: absolute; z-index: 0; }
+.ardia-content-card {
+  position: absolute;
+  z-index: 2;
+  overflow: hidden;
+  background: var(--shell-card-fill);
+  border-radius: 8.5px;
+  will-change: left, width;
+}
+:root[data-theme="light"] .ardia-sidebar.is-peeking,
+#root[data-theme="light"] .ardia-sidebar.is-peeking {
+  box-shadow: var(--peek-shadow);
+}
+.ardia-window[data-resizing="true"] .ardia-content-card,
+.ardia-window[data-resizing="true"] .ardia-sidebar { transition: none; }
+
+.ardia-sidebar-toggle {
+  position: absolute;
+  z-index: 6;
+  display: grid;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  place-items: center;
+  color: var(--app-icon);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: default;
+  transition: none;
+}
+.ardia-sidebar-toggle::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  border-radius: 7px;
+  background: var(--shell-hover);
+  content: "";
+  opacity: 0;
+  transition: opacity 200ms cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.ardia-sidebar-toggle:hover::before { opacity: 1; transition-duration: 50ms; }
+.ardia-sidebar-toggle:active::before { background: var(--shell-pressed); opacity: 1; transition-duration: 0ms; }
+.ardia-sidebar-toggle > span { z-index: 1; display: grid; width: 39px; height: 39px; place-items: center; }
+.ardia-sidebar-toggle svg { width: 39px; height: 39px; overflow: visible; }
+.ardia-content-empty { position: absolute; inset: 41px 0 0; }
+
+.ardia-settings-button {
+  position: absolute;
+  z-index: 4;
+  left: 13px;
+  bottom: 12px;
+  display: grid;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  place-items: center;
+  color: var(--app-icon);
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  cursor: default;
+  transition: background-color 130ms ease, color 130ms ease, transform 130ms ease;
+}
+.ardia-settings-button:hover { background: var(--shell-hover); }
+.ardia-settings-button:active { background: var(--shell-pressed); transform: scale(0.96); }
+.ardia-settings-button.is-active { background: var(--shell-hover); }
+.settings-icon { display: inline-grid; flex: 0 0 auto; place-items: center; }
+.ardia-settings-button:focus-visible, .ardia-sidebar-toggle:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
+
+.ardia-edge-watch { position: absolute; z-index: 3; top: 0; bottom: 9px; left: 0; }
+.ardia-resize-handle, .ardia-peek-resize-handle {
+  position: absolute;
+  z-index: 5;
+  top: 46px;
+  right: -4px;
+  bottom: 0;
+  width: 8px;
+  cursor: col-resize;
+  touch-action: none;
+}
+.ardia-peek-resize-handle { pointer-events: auto; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ardia-content-card, .ardia-sidebar { scroll-behavior: auto; }
+  .ardia-settings-button { transition: none; }
+}
+
+html { view-transition-name: root; }
+::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; }
+::view-transition-new(root) { animation: none; }
+html.theme-reveal-pending::view-transition-new(root) { clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y)); }
+html.theme-reveal-css-fallback::view-transition-new(root) { animation: theme-circular-reveal var(--theme-reveal-duration) var(--theme-reveal-easing, cubic-bezier(0,0,0.2,1)) both; }
+@keyframes theme-circular-reveal {
+  from { clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y)); }
+  to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y)); }
+}
+.theme-reveal-fallback { position: fixed; z-index: 2147483000; inset: 0; overflow: hidden; pointer-events: none; }
+.theme-reveal-fallback > #root { position: absolute; inset: 0; width: 100%; height: 100%; }
+.theme-reveal-fallback.has-settings-dialog > #root { filter: blur(8px) saturate(0.82); }
+.theme-reveal-settings-backdrop { position: absolute; z-index: 1; inset: 0; }
+.theme-reveal-fallback > dialog.settings-modal { z-index: 2; }
+.ardia-window.theme-snapshot-reveal-active dialog.settings-modal { visibility: hidden !important; }
+.ardia-window.theme-snapshot-reveal-active dialog.settings-modal::backdrop { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

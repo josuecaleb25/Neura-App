@@ -1,0 +1,23 @@
+// Values read from Ardia's apps/browser window and ui token modules.
+export const CARD_INSET = 9;
+export const WINDOW_RADIUS = 17.5;
+export const CARD_CORNER_RADIUS = 8.5;
+export const SIDEBAR_DEFAULT_WIDTH = 190;
+export const SIDEBAR_MIN_WIDTH = 160;
+export const SIDEBAR_MAX_WIDTH = 400;
+export const WINDOW_MIN_WIDTH = 500;
+export const SIDEBAR_HEADER_HEIGHT = 46;
+export const SIDEBAR_TOGGLE_PLATE = 32;
+export const SIDEBAR_TOGGLE_CENTER_X = 29;
+export const SIDEBAR_TOGGLE_CENTER_Y = 24;
+export const EDGE_STRIP = 3;
+export const EDGE_REACH = 24;
+export const PEEK_OVERRUN = 12;
+export const PEEK_HOLD_SLACK = 40;
+export const RESIZE_HANDLE_WIDTH = 8;
+export const PEEK_CLOSE_DELAY_MS = 200;
+export const PEEK_IN_MS = 150;
+export const PEEK_OUT_MS = 150;
+export const DOCK_SLIDE_MS = 200;
+export const DARK_GRAIN_OPACITY = 0.006;
+export const LIGHT_GRAIN_OPACITY = 0.05;
