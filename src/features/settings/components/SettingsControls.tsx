@@ -2,7 +2,6 @@ import { useRef, type KeyboardEvent } from "react";
 import { useTheme } from "../../theme/ThemeProvider";
 import type { ThemeMode } from "../../theme/palettes";
 import { revealOriginAtCenter, revealOriginFromPress } from "../../theme/themeReveal";
-import { SettingsIcon } from "./SettingsIcons";
 
 export function AppearanceControl() {
   const { theme, setTheme } = useTheme();
@@ -21,12 +20,11 @@ export function AppearanceControl() {
     select(nextTheme, centerOf(buttons.current[nextIndex]!));
     buttons.current[nextIndex]?.focus();
   };
-  return <section className="appearance-card" aria-labelledby="appearance-choice-title">
-    <div className="settings-row-copy"><h2 id="appearance-choice-title">Tema de la aplicación</h2><p>Selecciona una apariencia clara u oscura.</p></div>
-    <div className="appearance-segmented" role="radiogroup" aria-label="Tema de la aplicación">
+  return <section className="appearance-row" aria-labelledby="appearance-choice-title">
+    <div className="settings-row-copy"><h2 id="appearance-choice-title">Tema</h2><p>Elige la apariencia general de la aplicación.</p></div>
+    <div className="appearance-segmented" role="radiogroup" aria-label="Tema">
       <span className={`appearance-indicator${theme === "dark" ? " is-dark" : ""}`} aria-hidden="true" />
       {(["light", "dark"] as const).map((mode, index) => <button key={mode} ref={(node) => { buttons.current[index] = node; }} className={`appearance-option${theme === mode ? " is-selected" : ""}`} type="button" role="radio" aria-checked={theme === mode} tabIndex={theme === mode ? 0 : -1} onClick={(event) => select(mode, revealOriginFromPress(event, event.currentTarget.getBoundingClientRect()))} onKeyDown={(event) => handleKeyDown(event, index)}>
-        <SettingsIcon name={mode === "light" ? "lightMode" : "darkMode"} size={16} selected={theme === mode} />
         <span>{mode === "light" ? "Claro" : "Oscuro"}</span>
       </button>)}
     </div>

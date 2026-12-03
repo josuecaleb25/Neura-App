@@ -29,7 +29,7 @@ export function SettingsSidebar({ active, onSelect, query, onQueryChange, onClea
       {visible.length === 0 ? <div className="settings-nav-empty"><SettingsIcon name="search" size={16} /><span>Sin resultados</span></div> : SETTINGS_TABS.map((item, index) => {
         if (!visible.some((entry) => entry.id === item.id)) return null;
         const firstInGroup = index === 0 || SETTINGS_TABS[index - 1]?.group !== item.group || !visible.some((entry) => entry.group === item.group && SETTINGS_TABS.indexOf(entry) < index);
-        return <div className="settings-nav-entry" key={item.id}>
+        return <div className={`settings-nav-entry${firstInGroup ? " is-group-start" : ""}`} key={item.id}>
           {firstInGroup && <h3 className="settings-group-label">{item.group}</h3>}
           <SettingsNavItem {...item} selected={active === item.id} onSelect={onSelect} onMove={handleMove} />
         </div>;

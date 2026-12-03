@@ -3,16 +3,16 @@ import { SettingsHeader } from "./SettingsHeader";
 import { AccountTab } from "../tabs/AccountTab";
 import { AppearanceTab } from "../tabs/AppearanceTab";
 import { ShortcutsTab } from "../tabs/ShortcutsTab";
-import { DocumentationTab } from "../tabs/DocumentationTab";
+import { AboutTab } from "../tabs/AboutTab";
 
 export function SettingsPanel({ tab }: { tab: SettingsTabId }) {
   return <section className="settings-panel" id="settings-panel" role="tabpanel" aria-labelledby={`settings-tab-${tab}`} key={tab}>
     <SettingsHeader tab={tab} />
-    <div className="settings-panel-scroll">
+    <div className={`settings-panel-scroll${tab === "about" ? " is-about" : ""}`}>
       {tab === "account" && <AccountTab />}
       {tab === "appearance" && <AppearanceTab />}
       {tab === "shortcuts" && <ShortcutsTab />}
-      {tab === "documentation" && <DocumentationTab />}
+      {tab === "about" && <AboutTab />}
     </div>
   </section>;
 }

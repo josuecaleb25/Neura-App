@@ -1,12 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { runtime } from "../platform/runtime";
 import { peekInMotion, peekOutMotion, useMotionValue } from "./motion";
 import { EDGE_REACH, EDGE_STRIP, PEEK_CLOSE_DELAY_MS } from "./tokens";
 import { canShowPeek, EDGE_ARMED, edgeSeen, peekMustStayOpen, revealAfterFocus, type EdgeArm } from "./peekState";
 
 type FocusApi = Pick<ReturnType<typeof getCurrentWindow>, "isFocused" | "onFocusChanged">;
 export function useSidebarPeek(enabled: boolean, open: boolean, held = false, focusApi?: FocusApi) {
-  const appWindow = useMemo(() => focusApi ?? getCurrentWindow(), [focusApi]);
+  const appWindow = useMemo(() => focusApi ?? (runtime.desktop ? getCurrentWindow() : null), [focusApi]);
   const [progress, , animate] = useMotionValue(0);
   const [peekLive, setPeekLive] = useState(false);
   const [leaving, setLeaving] = useState(false);
@@ -16,6 +17,8 @@ export function useSidebarPeek(enabled: boolean, open: boolean, held = false, fo
   const stripOver = useRef(false);
   const pointer = useRef({ x: -1, y: -1, width: 0, height: 0 });
   const pointerHold = useRef(false);
+  const heldRef = useRef(held);
+  heldRef.current = held;
   const appFocused = useRef(document.hasFocus());
   const timer = useRef<number | undefined>(undefined);
   const clear = useCallback(() => { if (timer.current !== undefined) clearTimeout(timer.current); timer.current = undefined; }, []);
@@ -37,10 +40,10 @@ export function useSidebarPeek(enabled: boolean, open: boolean, held = false, fo
     clear();
     if (!gate.current.out) { gate.current.waitingForFocus = false; return; }
     timer.current = window.setTimeout(() => {
-      gate.current.heldBack = peekMustStayOpen(held, pointerHold.current, edgeOver.current, stripOver.current);
+      gate.current.heldBack = peekMustStayOpen(heldRef.current, pointerHold.current, edgeOver.current, stripOver.current);
       if (!gate.current.heldBack) finishHide();
     }, crossed ? 0 : PEEK_CLOSE_DELAY_MS);
-  }, [clear, finishHide, held]);
+  }, [clear, finishHide]);
   const recheck = useCallback(() => {
     if (!gate.current.heldBack || held) return;
     gate.current.heldBack = false; hide();
@@ -83,6 +86,18 @@ export function useSidebarPeek(enabled: boolean, open: boolean, held = false, fo
   }, [animate, clear]);
   useEffect(() => {
     if (!enabled || open) { clear(); if (peekLive) finishHide(); gate.current.waitingForFocus = false; return; }
+    if (!appWindow) {
+      const updateFocus = () => {
+        const focused = document.hasFocus();
+        appFocused.current = focused;
+        if (focused && revealAfterFocus(gate.current.waitingForFocus, stripOver.current, edgeOver.current) && show(true)) arm.current = { ...arm.current, armed: false };
+        if (!focused && !edgeOver.current && !stripOver.current) gate.current.waitingForFocus = false;
+      };
+      window.addEventListener("focus", updateFocus);
+      window.addEventListener("blur", updateFocus);
+      updateFocus();
+      return () => { window.removeEventListener("focus", updateFocus); window.removeEventListener("blur", updateFocus); };
+    }
     let mounted = true;
     void appWindow.isFocused().then((focused) => {
       if (!mounted) return;
@@ -96,7 +111,7 @@ export function useSidebarPeek(enabled: boolean, open: boolean, held = false, fo
       if (!focused && !edgeOver.current && !stripOver.current) gate.current.waitingForFocus = false;
     });
     return () => { mounted = false; void focus.then((unlisten) => unlisten()); };
-  }, [clear, enabled, finishHide, open, peekLive, show]);
+  }, [appWindow, clear, enabled, finishHide, open, peekLive, show]);
   useEffect(() => { if (open) reset(); }, [open, reset]);
   useEffect(() => () => clear(), [clear]);
   return { progress, live: peekLive, leaving, edgeWidth: EDGE_STRIP, stripEnter, stripLeave, pointerMove, pointerLeave, hide, clear, recheck, reset, setEdge };

@@ -1,0 +1,17 @@
+{
+  "app": {
+    "windows": [
+      {
+        "title": "",
+        "width": 800,
+        "height": 600,
+        "minWidth": 500,
+        "minHeight": 300,
+        "dragDropEnabled": false,
+        "decorations": false,
+        "transparent": true,
+        "backgroundColor": "#00000000"
+      }
+    ]
+  }
+}

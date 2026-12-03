@@ -1,11 +1,11 @@
 import type { SettingsIconName } from "../components/SettingsIcons";
 
-export type SettingsTabId = "account" | "appearance" | "shortcuts" | "documentation";
+export type SettingsTabId = "account" | "appearance" | "shortcuts" | "about";
 export const SETTINGS_TABS: { id: SettingsTabId; label: string; group: "Cuenta" | "Interfaz" | "Ayuda"; icon: SettingsIconName; keywords: string }[] = [
   { id: "account", label: "Cuenta", group: "Cuenta", icon: "account", keywords: "sesión usuario perfil iniciar cuentas disponible" },
   { id: "appearance", label: "Apariencia", group: "Interfaz", icon: "appearance", keywords: "tema claro oscuro color visual modo" },
   { id: "shortcuts", label: "Atajos", group: "Interfaz", icon: "keyboard", keywords: "teclado sidebar barra lateral configuración cerrar escape ctrl+b ctrl+," },
-  { id: "documentation", label: "Documentación", group: "Ayuda", icon: "documentation", keywords: "ayuda manual guía documentación oficial" },
+  { id: "about", label: "Acerca de", group: "Ayuda", icon: "about", keywords: "acerca de información neura versión autor sebas ayuda" },
 ];
 
 export function filterSettingsTabs(query: string) {

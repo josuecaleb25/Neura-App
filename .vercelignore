@@ -1,0 +1,9 @@
+src/referencias/
+src-tauri/
+modelos-originales/
+node_modules/
+dist/
+target/
+.git/
+.codex/
+.agents/

@@ -121,11 +121,11 @@ test("one SidebarToggle stays outside the sidebar on the visible content surface
   const resizedFrame = chromeLayout(800, 600, 280, 1, 0);
   const peekMiddle = chromeLayout(800, 600, 190, 0, 0.5).peek;
   const peekEnd = chromeLayout(800, 600, 190, 0, 1).peek;
-  assert.deepEqual(sidebarTogglePosition(dockedFrame.card, null), { left: 194, top: 8 });
-  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, null), { left: 13, top: 8 });
-  assert.deepEqual(sidebarTogglePosition(resizedFrame.card, null), { left: 284, top: 8 });
-  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, peekMiddle), { left: 102, top: 8 });
-  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, peekEnd), { left: 203, top: 8 });
+  assert.deepEqual(sidebarTogglePosition(dockedFrame.card, null), { left: 194, top: 20 });
+  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, null), { left: 13, top: 20 });
+  assert.deepEqual(sidebarTogglePosition(resizedFrame.card, null), { left: 284, top: 20 });
+  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, peekMiddle), { left: 102, top: 20 });
+  assert.deepEqual(sidebarTogglePosition(hiddenFrame.card, peekEnd), { left: 203, top: 20 });
 
   const dock = readFileSync("src/ardia-port/SidebarDock.tsx", "utf8");
   const chrome = readFileSync("src/ardia-port/WindowChrome.tsx", "utf8");
@@ -136,22 +136,21 @@ test("one SidebarToggle stays outside the sidebar on the visible content surface
   assert.match(readFileSync("src/App.css", "utf8"), /\.ardia-sidebar-toggle\s*\{[\s\S]*?z-index:\s*6/);
 });
 
-test("Neura light and dark palettes stay neutral and retain source shell transparencies", () => {
+test("Neura uses the supplied light and dark surface values and retains shell transparencies", () => {
   const { resolveInitialTheme } = theme;
   const palettes = readFileSync("src/features/theme/palettes.css", "utf8");
-  assert.match(palettes, /--app-window: rgb\(243 243 241\)/);
-  assert.match(palettes, /--app-peek: rgb\(250 250 249\)/);
+  assert.match(palettes, /--app-window: #E4E4E6/);
+  assert.match(palettes, /--app-content: #FFFFFF/);
+  assert.match(palettes, /--app-search: #D9D8DB/);
+  assert.match(palettes, /--app-selected: #D3D2D5/);
   assert.match(palettes, /--shell-card-fill: rgba\(255,255,255,0\.7\)/);
-  assert.match(palettes, /--app-window: rgb\(29 29 28\)/);
-  assert.match(palettes, /--app-peek: rgb\(36 36 34\)/);
+  assert.match(palettes, /--app-window: #000000/);
+  assert.match(palettes, /--app-content: #141414/);
+  assert.match(palettes, /--app-search: #111111/);
+  assert.match(palettes, /--app-selected: #1A1A1A/);
   assert.match(palettes, /--shell-card-fill: rgba\(18,18,18,0\.5\)/);
-  assert.doesNotMatch(palettes, /#[\da-f]{3,8}/i);
-  for (const match of palettes.matchAll(/rgb\((\d+)\s+(\d+)\s+(\d+)\)/g)) {
-    const channels = match.slice(1).map(Number);
-    assert.ok(Math.max(...channels) - Math.min(...channels) <= 8, `palette color is neutral: ${match[0]}`);
-  }
   assert.equal(material.defaultPeekFill(), "var(--app-peek)");
-  for (const [themeName, tint] of [["light", "rgb(229 229 226)"], ["dark", "rgb(24 24 23)"], ["light", "rgb(241 241 238)"], ["dark", "rgb(53 53 50)"], ["light", "#E5E5E2"]]) {
+  for (const [themeName, tint] of [["light", "#E4E4E6"], ["dark", "#000000"], ["light", "#F2F2F2"], ["dark", "#252525"]]) {
     const [top, bottom] = material.vibrancyStops(themeName, tint);
     assert.ok(Math.max(...top.slice(0, 3)) - Math.min(...top.slice(0, 3)) <= 0.04);
     assert.ok(Math.max(...bottom.slice(0, 3)) - Math.min(...bottom.slice(0, 3)) <= 0.04);
@@ -169,9 +168,10 @@ test("Neura light and dark palettes stay neutral and retain source shell transpa
 
 test("settings search only returns the four implemented Neura sections", () => {
   const { SETTINGS_TABS, filterSettingsTabs } = navigation;
-  assert.deepEqual(SETTINGS_TABS.map(({ id }) => id), ["account", "appearance", "shortcuts", "documentation"]);
+  assert.deepEqual(SETTINGS_TABS.map(({ id }) => id), ["account", "appearance", "shortcuts", "about"]);
   assert.deepEqual(filterSettingsTabs("oscuro").map(({ id }) => id), ["appearance"]);
   assert.deepEqual(filterSettingsTabs("ctrl+b").map(({ id }) => id), ["shortcuts"]);
+  assert.deepEqual(filterSettingsTabs("versión").map(({ id }) => id), ["about"]);
   assert.deepEqual(filterSettingsTabs("sin coincidencia"), []);
   assert.equal(filterSettingsTabs("  ").length, 4);
 });
@@ -187,8 +187,8 @@ test("Circular Reveal radius covers all window corners and clamps event origins"
     { clipPath: "circle(0px at 241px 109px)" },
     { clipPath: "circle(1000px at 241px 109px)" },
   ]);
-  assert.equal(THEME_REVEAL_MS, 420);
-  assert.equal(THEME_REVEAL_EASING, "cubic-bezier(0, 0, 0.2, 1)");
+  assert.equal(THEME_REVEAL_MS, 520);
+  assert.equal(THEME_REVEAL_EASING, "cubic-bezier(0.22, 1, 0.36, 1)");
 });
 
 test("theme startup applies stored light or dark before the app bundle renders", () => {
@@ -200,8 +200,8 @@ test("theme startup applies stored light or dark before the app bundle renders",
 test("reference repositories stay outside app TypeScript and Vite watch scopes", () => {
   const tsconfig = readFileSync("tsconfig.json", "utf8");
   const vite = readFileSync("vite.config.ts", "utf8");
-  assert.match(tsconfig, /"exclude":\s*\["src\/referencia\/\*\*"\]/);
-  assert.match(vite, /"\*\*\/src\/referencia\/\*\*"/);
+  assert.match(tsconfig, /"exclude":\s*\["src\/referencias\/\*\*"\]/);
+  assert.match(vite, /"\*\*\/src\/referencias\/\*\*"/);
 });
 
 test("settings modal owns native focus containment and modal-only input", () => {
@@ -233,7 +233,7 @@ test("settings controls use Material Symbols Rounded and keep modal motion cance
   const buttonCss = readFileSync("src/App.css", "utf8");
   const modal = readFileSync("src/features/settings/components/SettingsModal.tsx", "utf8");
   assert.match(icons, /material-symbols\/rounded\.css/);
-  for (const glyph of ["settings", "account_circle", "palette", "keyboard", "menu_book", "search", "light_mode", "dark_mode", "close"]) assert.ok(icons.includes(`"${glyph}"`));
+  for (const glyph of ["settings", "account_circle", "palette", "keyboard", "info", "search", "view_sidebar", "close"]) assert.ok(icons.includes(`"${glyph}"`));
   assert.match(icons, /fontVariationSettings/);
   assert.match(buttonCss, /\.ardia-settings-button\.is-active/);
   assert.match(modal, /cancelAnimationFrame\(openFrame\.current\)/);
@@ -262,6 +262,8 @@ test("DOM integration keeps one content-anchored toggle and opens Peek on the fi
   const { SidebarToggle } = await vite.ssrLoadModule("/src/ardia-port/SidebarToggle.tsx");
   const { useSidebarPeek } = await vite.ssrLoadModule("/src/ardia-port/useSidebarPeek.ts");
   const { SettingsIcon } = await vite.ssrLoadModule("/src/features/settings/components/SettingsIcons.tsx");
+  const { AccountTab } = await vite.ssrLoadModule("/src/features/settings/tabs/AccountTab.tsx");
+  const { AboutTab } = await vite.ssrLoadModule("/src/features/settings/tabs/AboutTab.tsx");
   const rootNode = dom.window.document.getElementById("root");
   const root = createRoot(rootNode);
   let toggles = 0;
@@ -287,6 +289,7 @@ test("DOM integration keeps one content-anchored toggle and opens Peek on the fi
     assert.ok(toggle);
     assert.equal(rootNode.querySelectorAll("button.ardia-sidebar-toggle").length, 1);
     assert.equal(toggle.style.left, "13px");
+    assert.equal(toggle.style.top, "9px");
     assert.equal(toggle.getAttribute("aria-label"), "Show sidebar");
     assert.equal(toggle.querySelector("svg")?.getAttribute("viewBox"), "0 0 39 39");
     toggle.click();
@@ -305,6 +308,17 @@ test("DOM integration keeps one content-anchored toggle and opens Peek on the fi
     const icon = rootNode.querySelector(".material-symbols-rounded");
     assert.equal(icon?.textContent, "settings");
     assert.equal(icon?.style.fontSize, "18px");
+
+    await React.act(async () => root.render(React.createElement(AccountTab)));
+    assert.match(rootNode.textContent, /gestión de cuenta estará disponible/);
+    assert.doesNotMatch(rootNode.textContent, /Sin sesión|Discord|Google/);
+
+    await React.act(async () => root.render(React.createElement(AboutTab)));
+    assert.match(rootNode.textContent, /Neura/);
+    const appVersion = JSON.parse(readFileSync("src-tauri/tauri.conf.json", "utf8")).version;
+    assert.ok(rootNode.textContent.includes(`v${appVersion}`));
+    assert.match(rootNode.textContent, /Made by Sebas/);
+    assert.equal(rootNode.querySelectorAll("a, button").length, 0);
 
     await React.act(async () => root.render(React.createElement(Harness)));
     const surface = rootNode.querySelector("#peek-window");

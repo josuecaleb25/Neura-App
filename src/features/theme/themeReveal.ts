@@ -1,8 +1,8 @@
 export type RevealOrigin = { x: number; y: number };
 export type RevealRect = { left: number; top: number; width: number; height: number };
 
-export const THEME_REVEAL_MS = 420;
-export const THEME_REVEAL_EASING = "cubic-bezier(0, 0, 0.2, 1)";
+export const THEME_REVEAL_MS = 520;
+export const THEME_REVEAL_EASING = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 export function revealRadius(width: number, height: number, origin: RevealOrigin): number {
   return Math.ceil(Math.max(

@@ -13,6 +13,9 @@
 html, body, #root { width: 100%; height: 100%; margin: 0; overflow: hidden; }
 html, body { background: transparent; }
 button { font: inherit; }
+:where(button, input, select, textarea, a[href], [tabindex]):focus:not(:focus-visible) { outline: none; }
+:where(button, input, select, textarea, a[href], [tabindex]):focus-visible { outline: 1px solid var(--app-muted); outline-offset: 2px; }
+html[data-input-modality="pointer"] :where(button, input, select, textarea, a[href], [tabindex]):focus-visible { outline: none; }
 
 .ardia-window {
   position: relative;
@@ -25,6 +28,8 @@ button { font: inherit; }
   isolation: isolate;
   user-select: none;
 }
+.ardia-window[data-mobile-web="true"] { min-width: 0; min-height: 0; }
+.ardia-window[data-mobile-web="true"] .ardia-sidebar:not([aria-hidden="true"]) { background: var(--app-content); box-shadow: var(--peek-shadow); }
 
 .ardia-backdrop { position: absolute; z-index: 0; inset: 0; overflow: hidden; pointer-events: none; }
 .ardia-vibrancy { position: absolute; inset: 0; background-color: var(--app-window); }
@@ -64,11 +69,12 @@ button { font: inherit; }
 .ardia-sidebar-toggle {
   position: absolute;
   z-index: 6;
-  display: grid;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   width: 32px;
   height: 32px;
   padding: 0;
-  place-items: center;
   color: var(--app-icon);
   background: transparent;
   border: 0;
@@ -88,32 +94,67 @@ button { font: inherit; }
 }
 .ardia-sidebar-toggle:hover::before { opacity: 1; transition-duration: 50ms; }
 .ardia-sidebar-toggle:active::before { background: var(--shell-pressed); opacity: 1; transition-duration: 0ms; }
-.ardia-sidebar-toggle > span { z-index: 1; display: grid; width: 39px; height: 39px; place-items: center; }
-.ardia-sidebar-toggle svg { width: 39px; height: 39px; overflow: visible; }
-.ardia-content-empty { position: absolute; inset: 41px 0 0; }
-
-.ardia-settings-button {
-  position: absolute;
-  z-index: 4;
-  left: 13px;
-  bottom: 12px;
-  display: grid;
-  width: 34px;
-  height: 34px;
-  padding: 0;
-  place-items: center;
-  color: var(--app-icon);
-  background: transparent;
-  border: 0;
-  border-radius: 7px;
-  cursor: default;
-  transition: background-color 130ms ease, color 130ms ease, transform 130ms ease;
+.ardia-sidebar-toggle > span { position: relative; z-index: 1; display: flex; width: 39px; height: 39px; flex: 0 0 39px; align-items: center; justify-content: center; pointer-events: none; }
+.ardia-sidebar-toggle svg { display: block; width: 39px; height: 39px; overflow: visible; }
+.neura-content-header { position: absolute; z-index: 2; top: 0; right: 12px; display: flex; height: var(--neura-header-height); align-items: center; gap: 3px; pointer-events: none; }
+.ardia-window[data-window-controls="true"] .neura-content-header { right: 120px; }
+.neura-nav-button { display: grid; width: 32px; height: 32px; flex: 0 0 32px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 8px; cursor: default; pointer-events: auto; }
+.neura-nav-button:hover:not(:disabled) { background: var(--shell-hover); }
+.neura-nav-button:active:not(:disabled) { background: var(--shell-pressed); }
+.neura-nav-button:disabled { opacity: .4; cursor: default; }
+.neura-content-title { min-width: 0; flex: 1 1 auto; margin-left: 8px; overflow: hidden; color: var(--app-text); font-size: 15px; font-weight: 500; line-height: 1.3; text-overflow: ellipsis; white-space: nowrap; }
+.ardia-content-empty { position: absolute; inset: var(--neura-header-height) 0 0; }
+.neura-single-workspace, .neura-split-workspace { position: absolute; inset: 0; }
+.neura-single-workspace[hidden], .neura-split-workspace[hidden] { display: none; }
+.neura-single-workspace > .neura-workspace-pane { width: 100%; height: 100%; background: transparent; }
+.ardia-content-card.is-split { background: transparent; }
+.neura-split-workspace { display: flex; gap: 9px; }
+.neura-workspace-pane { position: relative; min-width: 0; height: 100%; flex: 0 0 auto; overflow: hidden; background: var(--shell-card-fill); border-radius: 8.5px; container-type: inline-size; }
+.neura-split-workspace .neura-workspace-pane:not(.is-focused) .neura-content-header { opacity: .68; transition: opacity 150ms ease-out; }
+.neura-pane-actions { position: relative; display: flex; flex: 0 0 auto; align-items: center; gap: 2px; pointer-events: auto; }
+.neura-pane-actions .neura-nav-button > svg { display: block; }
+.neura-split-menu { position: absolute; z-index: 8; top: 36px; right: 0; width: min(194px, calc(100cqw - 12px)); padding: 6px; color: var(--app-text); background: var(--app-content); border-radius: 12px; box-shadow: 0 7px 22px rgba(0,0,0,.12); }
+:root[data-theme="dark"] .neura-split-menu { box-shadow: 0 7px 22px rgba(0,0,0,.32); }
+.ardia-window[data-window-controls="true"] .neura-workspace-pane[data-rightmost="true"] .neura-split-menu { right: -120px; }
+.neura-split-menu button { display: flex; width: 100%; height: 34px; align-items: center; gap: 8px; padding: 0 8px; color: inherit; background: transparent; border: 0; border-radius: 7px; text-align: left; white-space: nowrap; font-size: 13px; cursor: default; }
+.neura-split-menu button > :first-child { flex: 0 0 auto; }
+.neura-split-menu button > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.neura-split-menu button:hover { background: var(--shell-hover); }
+.neura-split-menu button:active { background: var(--shell-pressed); }
+.neura-split-menu .neura-split-menu-close { display: none; }
+.neura-split-workspace .neura-content-header { right: 8px; gap: 0; }
+.ardia-window[data-window-controls="true"] .neura-split-workspace .neura-content-header { right: 8px; }
+.ardia-window[data-window-controls="true"] .neura-split-workspace .neura-workspace-pane[data-rightmost="true"] .neura-content-header { right: 120px; }
+.neura-split-workspace .neura-content-title, .neura-split-workspace .neura-session-header { margin-left: 4px; }
+.neura-split-divider { position: absolute; z-index: 4; top: 0; bottom: 0; display: flex; width: 13px; align-items: center; justify-content: center; transform: translateX(-2px); cursor: col-resize; touch-action: none; }
+.neura-split-divider > span { width: 4px; height: 36px; border-radius: 4px; background: var(--app-muted); opacity: 0; pointer-events: none; }
+.neura-split-divider:hover > span, .neura-split-divider:focus-visible > span { opacity: .32; }
+.neura-split-divider.is-dragging > span { opacity: .55; }
+.neura-split-divider:focus-visible { outline: 1px solid var(--app-muted); outline-offset: -1px; }
+@container (max-width: 300px) {
+  .neura-split-workspace .neura-content-header { gap: 0; }
+  .neura-split-workspace .neura-pane-actions .neura-nav-button { width: 26px; flex-basis: 26px; }
+  .neura-split-workspace .neura-content-title, .neura-split-workspace .neura-session-header { display: none; }
+  .neura-split-workspace .neura-pane-actions > .neura-nav-button:nth-child(2) { display: none; }
+  .neura-split-workspace .neura-split-menu .neura-split-menu-close { display: flex; }
 }
-.ardia-settings-button:hover { background: var(--shell-hover); }
-.ardia-settings-button:active { background: var(--shell-pressed); transform: scale(0.96); }
+
+.ardia-window-drag-region { position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: var(--neura-header-height); }
+.ardia-window-drag-region.is-sidebar { height: 46px; }
+.ardia-window-controls { position: absolute; z-index: 7; top: 9px; right: 12px; display: flex; align-items: center; gap: 3px; }
+.ardia-window-control { display: grid; width: 30px; height: 30px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 7px; cursor: default; }
+.ardia-window-control:hover { background: var(--shell-hover); }
+.ardia-window-control:active { background: var(--shell-pressed); }
+.ardia-window-control.is-close:hover { color: #fff; background: #C42B1C; }
+.ardia-window-control.is-close:active { color: #fff; background: #B3271A; }
+.ardia-window-glyph-minimize { width: 10px; height: 1px; background: currentColor; }
+.ardia-window-glyph-maximize { width: 10px; height: 10px; border: 1px solid currentColor; border-radius: 1.5px; }
+.ardia-window-glyph-restore { position: relative; width: 10px; height: 10px; }
+.ardia-window-glyph-restore > span:first-child { position: absolute; top: 0; right: 0; width: 8px; height: 8px; border-top: 1px solid currentColor; border-right: 1px solid currentColor; border-top-right-radius: 2px; }
+.ardia-window-glyph-restore > span:last-child { position: absolute; bottom: 0; left: 0; width: 8px; height: 8px; border: 1px solid currentColor; border-radius: 1.5px; }
+
 .ardia-settings-button.is-active { background: var(--shell-hover); }
-.settings-icon { display: inline-grid; flex: 0 0 auto; place-items: center; }
-.ardia-settings-button:focus-visible, .ardia-sidebar-toggle:focus-visible { outline: 2px solid var(--app-focus); outline-offset: 2px; }
+.settings-icon { display: inline-grid; flex: 0 0 auto; place-items: center; line-height: 1; }
 
 .ardia-edge-watch { position: absolute; z-index: 3; top: 0; bottom: 9px; left: 0; }
 .ardia-resize-handle, .ardia-peek-resize-handle {
@@ -130,14 +171,14 @@ button { font: inherit; }
 
 @media (prefers-reduced-motion: reduce) {
   .ardia-content-card, .ardia-sidebar { scroll-behavior: auto; }
-  .ardia-settings-button { transition: none; }
+  .neura-split-workspace .neura-content-header { transition: none; }
 }
 
 html { view-transition-name: root; }
 ::view-transition-group(root), ::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0s; }
 ::view-transition-new(root) { animation: none; }
 html.theme-reveal-pending::view-transition-new(root) { clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y)); }
-html.theme-reveal-css-fallback::view-transition-new(root) { animation: theme-circular-reveal var(--theme-reveal-duration) var(--theme-reveal-easing, cubic-bezier(0,0,0.2,1)) both; }
+html.theme-reveal-css-fallback::view-transition-new(root) { animation: theme-circular-reveal var(--theme-reveal-duration) var(--theme-reveal-easing, cubic-bezier(0.22,1,0.36,1)) both; }
 @keyframes theme-circular-reveal {
   from { clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y)); }
   to { clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y)); }
@@ -146,6 +187,6 @@ html.theme-reveal-css-fallback::view-transition-new(root) { animation: theme-cir
 .theme-reveal-fallback > #root { position: absolute; inset: 0; width: 100%; height: 100%; }
 .theme-reveal-fallback.has-settings-dialog > #root { filter: blur(8px) saturate(0.82); }
 .theme-reveal-settings-backdrop { position: absolute; z-index: 1; inset: 0; }
-.theme-reveal-fallback > dialog.settings-modal { z-index: 2; }
-.ardia-window.theme-snapshot-reveal-active dialog.settings-modal { visibility: hidden !important; }
-.ardia-window.theme-snapshot-reveal-active dialog.settings-modal::backdrop { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+.theme-reveal-fallback > dialog.settings-modal, .theme-reveal-fallback > dialog.neura-session-dialog { z-index: 2; }
+.ardia-window.theme-snapshot-reveal-active dialog.settings-modal, .ardia-window.theme-snapshot-reveal-active dialog.neura-session-dialog { visibility: hidden !important; }
+.ardia-window.theme-snapshot-reveal-active dialog.settings-modal::backdrop, .ardia-window.theme-snapshot-reveal-active dialog.neura-session-dialog::backdrop { background: transparent !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }

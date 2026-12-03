@@ -26,11 +26,11 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
       setEntered(false);
       priorFocus.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       if (!element.open) element.showModal();
+      element.focus({ preventScroll: true });
       openFrame.current = requestAnimationFrame(() => {
         openFrame.current = undefined;
         if (!element.open) return;
         setEntered(true);
-        element.querySelector<HTMLInputElement>(".settings-search input")?.focus();
       });
     } else {
       if (openFrame.current !== undefined) window.cancelAnimationFrame(openFrame.current);
@@ -63,7 +63,7 @@ export function SettingsModal({ open, onClose }: { open: boolean; onClose: () =>
     if (event.target === event.currentTarget) requestClose();
   };
 
-  return <dialog ref={dialog} className={`settings-modal${open && entered && !closing ? " is-open" : ""}${closing ? " is-closing" : ""}`} aria-modal="true" aria-labelledby="settings-title" onCancel={(event) => { event.preventDefault(); requestClose(); }} onClick={closeFromBackdrop} onPointerMove={(event) => event.stopPropagation()}>
+  return <dialog ref={dialog} tabIndex={-1} className={`settings-modal${open && entered && !closing ? " is-open" : ""}${closing ? " is-closing" : ""}`} aria-modal="true" aria-labelledby="settings-title" onCancel={(event) => { event.preventDefault(); requestClose(); }} onClick={closeFromBackdrop} onPointerMove={(event) => event.stopPropagation()}>
     <div className="settings-modal-frame">
       <SettingsSidebar active={active} onSelect={setActive} query={query} onQueryChange={setQuery} onClearSearch={() => setQuery("")} />
       <main className="settings-main">

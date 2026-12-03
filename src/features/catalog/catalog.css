@@ -1,0 +1,58 @@
+.neura-subcategory-view { display: flex; width: 100%; flex-direction: column; align-items: center; }
+.neura-subcategory-view > .neura-home-icon { margin-bottom: 12px; color: var(--app-icon); }
+.neura-subcategory-options { width: 100%; margin-top: 22px; }
+.neura-subcategory-toolbar { display: flex; min-height: 32px; justify-content: flex-end; align-items: center; margin-bottom: 10px; }
+.neura-select-all-switch { display: inline-flex; min-height: 30px; align-items: center; gap: 9px; padding: 3px 5px 3px 8px; color: var(--app-nav-text); background: transparent; border: 0; border-radius: 8px; font-size: 13px; cursor: default; }
+.neura-select-all-switch:hover { background: var(--shell-hover); }
+.neura-select-all-switch:active { background: var(--shell-pressed); }
+.neura-selection-switch { position: relative; display: block; width: 32px; height: 18px; flex: 0 0 32px; background: var(--app-indicator); border-radius: 999px; transition: background-color 130ms ease; }
+.neura-selection-switch > span { position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; background: var(--app-content); border-radius: 50%; transition: transform 130ms ease, background-color 130ms ease; }
+.neura-selection-switch.is-checked { background: var(--app-text); }
+.neura-selection-switch.is-checked > span { transform: translateX(14px); }
+.neura-subcategory-grid { display: flex; width: 100%; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.neura-subcategory-card { display: flex; width: 150px; height: 114px; flex: 0 0 150px; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 14px; color: var(--app-text); background: var(--app-secondary); border: 0; border-radius: 12px; text-align: left; cursor: default; transition: background-color 130ms ease; }
+.neura-subcategory-card:hover { background: var(--app-segment); }
+.neura-subcategory-card:active { background: var(--app-indicator); }
+.neura-subcategory-card[aria-pressed="true"] { background: var(--app-indicator); background: color-mix(in srgb, var(--app-secondary) 30%, var(--app-indicator)); }
+.neura-subcategory-card[aria-pressed="true"]:hover { background: var(--app-indicator); background: color-mix(in srgb, var(--app-secondary) 20%, var(--app-indicator)); }
+.neura-subcategory-card[aria-pressed="true"]:active { background: var(--app-indicator); }
+.neura-subcategory-check { display: inline-grid; width: 16px; height: 16px; flex: 0 0 16px; align-self: flex-end; place-items: center; color: var(--app-text); }
+.neura-subcategory-card-content { display: flex; min-width: 0; flex-direction: column; align-items: flex-start; gap: 6px; font-size: 14px; font-weight: 500; line-height: 1.2; }
+.neura-subcategory-card-content > .neura-home-icon { width: 24px; height: 24px; color: var(--app-icon); }
+.neura-subcategory-card[aria-pressed="true"] .neura-subcategory-card-content > .neura-home-icon { color: var(--app-text); }
+.neura-subcategory-actions { display: flex; width: 100%; min-height: 38px; align-items: center; justify-content: space-between; gap: 12px; margin-top: 18px; color: var(--app-muted); font-size: 12px; text-align: left; }
+.neura-start-session { display: inline-flex; min-height: 38px; flex: 0 0 auto; align-items: center; justify-content: center; gap: 7px; padding: 0 13px; color: var(--app-content); background: var(--app-text); border: 0; border-radius: 10px; font-size: 13px; font-weight: 500; cursor: default; }
+.neura-start-session:hover:not(:disabled) { opacity: .85; }
+.neura-start-session:active:not(:disabled) { opacity: .7; }
+.neura-start-session:disabled { opacity: .4; cursor: not-allowed; }
+.neura-custom-empty { margin-top: 24px; color: var(--app-muted); }
+.neura-custom-empty > p { margin: 0 0 12px; }
+.neura-custom-empty > div { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.neura-custom-empty button { height: 32px; padding: 0 11px; color: var(--app-muted); background: var(--app-segment); border: 0; border-radius: 8px; opacity: .55; cursor: not-allowed; }
+@container (max-width: 370px) { .neura-subcategory-actions { flex-direction: column; align-items: stretch; } .neura-start-session { align-self: stretch; } }
+@media (prefers-reduced-motion: reduce) { .neura-subcategory-card, .neura-selection-switch, .neura-selection-switch > span { transition: none; } }
+.neura-custom-hub { max-width: 760px; }
+.neura-custom-cards { margin-top: 22px; }
+.neura-custom-back { align-self: flex-start; margin: 12px 0 0; padding: 4px 8px; color: var(--app-nav-text); background: transparent; border: 0; border-radius: 7px; font-size: 13px; cursor: default; }
+.neura-custom-back:hover { background: var(--shell-hover); }
+.neura-custom-panel { width: min(100%, 600px); margin-top: 20px; color: var(--app-text); text-align: left; font-size: 13px; }
+.neura-custom-panel h2 { margin: 17px 0 7px; font-size: 14px; font-weight: 550; }
+.neura-custom-panel p { color: var(--app-nav-text); line-height: 1.5; }
+.neura-custom-panel ul { max-height: 115px; margin: 0; padding-left: 22px; overflow: auto; color: var(--app-nav-text); }
+.neura-custom-panel label { display: grid; gap: 6px; margin-top: 17px; }
+.neura-custom-panel input { width: 100%; min-width: 0; height: 35px; padding: 0 10px; color: var(--app-text); background: var(--app-secondary); border: 0; border-radius: 8px; font: inherit; }
+.neura-custom-drop { display: grid; min-height: 110px; place-items: center; padding: 15px; color: var(--app-nav-text); background: var(--app-secondary); border: 1px dashed var(--app-muted); border-radius: 12px; text-align: center; }
+.neura-custom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-top: 11px; }
+.neura-custom-actions button, .neura-custom-confirm button { min-height: 31px; padding: 0 10px; color: var(--app-text); background: var(--app-segment); border: 0; border-radius: 8px; font-size: 12px; cursor: default; }
+.neura-custom-actions button:hover:not(:disabled), .neura-custom-confirm button:hover { background: var(--app-selected); }
+.neura-custom-actions button:disabled { opacity: .45; }
+.neura-custom-primary { min-height: 36px; margin-top: 17px; padding: 0 13px; color: var(--app-content); background: var(--app-text); border: 0; border-radius: 9px; font-size: 13px; cursor: default; }
+.neura-custom-primary:disabled { opacity: .4; cursor: not-allowed; }
+.neura-custom-model { padding: 14px; background: var(--app-secondary); border-radius: 12px; }
+.neura-custom-model + .neura-custom-model { margin-top: 9px; }
+.neura-custom-model h2 { margin: 0; }
+.neura-custom-confirm { margin-top: 12px; padding: 10px; background: var(--app-segment); border-radius: 8px; }
+.neura-digit-editor { width: min(100%, 560px); margin-top: 14px; }
+.neura-digit-editor p { color: var(--app-nav-text); font-size: 13px; line-height: 1.5; }
+.neura-digit-editor canvas { display: block; width: min(100%, 310px); height: auto; aspect-ratio: 1; margin: 15px auto; background: #fff; border: 1px solid var(--app-segment); border-radius: 12px; touch-action: none; }
+.neura-digit-editor .neura-custom-actions { justify-content: center; }

@@ -17,16 +17,16 @@ function themeSnapshot(theme: ThemeMode, appRoot: HTMLElement) {
   const snapshot = appRoot.cloneNode(true) as HTMLElement;
   snapshot.dataset.theme = theme;
   snapshot.querySelector(".theme-snapshot-reveal-active")?.classList.remove("theme-snapshot-reveal-active");
-  const settingsDialog = snapshot.querySelector<HTMLDialogElement>("dialog.settings-modal[open]");
-  settingsDialog?.remove();
+  const activeDialog = snapshot.querySelector<HTMLDialogElement>("dialog.settings-modal[open], dialog.neura-session-dialog[open]");
+  activeDialog?.remove();
   overlay.append(snapshot);
-  if (settingsDialog) {
+  if (activeDialog) {
     overlay.classList.add("has-settings-dialog");
     const backdrop = document.createElement("div");
     backdrop.className = "theme-reveal-settings-backdrop";
     backdrop.setAttribute("aria-hidden", "true");
     backdrop.style.backgroundColor = "var(--settings-overlay)";
-    overlay.append(backdrop, settingsDialog);
+    overlay.append(backdrop, activeDialog);
   }
   return overlay;
 }
@@ -79,6 +79,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
       fallbackRef.current = null;
     }
     document.querySelector(".ardia-window")?.classList.remove("theme-snapshot-reveal-active");
+    document.documentElement.classList.remove("theme-reveal-pending");
     document.documentElement.classList.remove("theme-reveal-css-fallback");
   }, []);
 
@@ -178,7 +179,7 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     const oldOverlay = themeSnapshot(themeRef.current, appRoot);
     document.body.append(oldOverlay);
     const shellRoot = appRoot.querySelector<HTMLElement>(".ardia-window") ?? appRoot;
-    if (appRoot.querySelector("dialog.settings-modal[open]")) shellRoot.classList.add("theme-snapshot-reveal-active");
+    if (appRoot.querySelector("dialog.settings-modal[open], dialog.neura-session-dialog[open]")) shellRoot.classList.add("theme-snapshot-reveal-active");
     flushSync(() => commit(next));
     const newOverlay = themeSnapshot(next, appRoot);
     newOverlay.style.clipPath = `circle(0px at ${origin.x}px ${origin.y}px)`;

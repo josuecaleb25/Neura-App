@@ -1,0 +1,110 @@
+.neura-session-header { position: relative; display: flex; min-width: 0; height: 32px; flex: 1 1 auto; align-items: center; margin-left: 8px; pointer-events: none; }
+.neura-session-header-button { display: inline-flex; min-width: 0; max-width: 100%; height: 28px; align-items: center; gap: 4px; padding: 0 5px; color: var(--app-text); background: transparent; border: 0; border-radius: 7px; font-size: 15px; font-weight: 500; cursor: default; pointer-events: auto; }
+.neura-session-header-button:hover { background: var(--shell-hover); }
+.neura-session-header-button:active { background: var(--shell-pressed); }
+.neura-session-header-button > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-session-header-button > .neura-home-icon { flex: 0 0 auto; color: var(--app-icon); }
+.neura-session-selection-popover { position: absolute; top: 36px; overflow-y: auto; padding: 9px; color: var(--app-text); background: var(--app-content); border-radius: 18px; box-shadow: 0 7px 22px rgba(0,0,0,.12); pointer-events: auto; }
+:root[data-theme="dark"] .neura-session-selection-popover, .theme-reveal-fallback[data-theme="dark"] .neura-session-selection-popover { box-shadow: 0 7px 22px rgba(0,0,0,.32); }
+.neura-session-selection-popover h2 { margin: 3px 8px 8px; color: var(--app-muted); font-size: 12px; font-weight: 500; }
+.neura-session-selection-popover section + section { margin-top: 7px; }
+.neura-session-selection-popover h3 { margin: 0 8px 3px; color: var(--app-muted); font-size: 11px; font-weight: 500; }
+.neura-session-selection-row { display: flex; min-height: 36px; align-items: center; gap: 9px; padding: 0 8px; color: var(--app-text); font-size: 13px; }
+.neura-session-selection-row > .neura-home-icon:first-child { color: var(--app-icon); }
+.neura-session-selection-row > span:nth-child(2) { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-session-selection-row > .neura-home-icon:last-child { color: var(--app-muted); }
+.neura-session-legacy-note, .neura-session-model-status { margin: 4px 8px 8px; color: var(--app-muted); font-size: 11px; line-height: 1.4; }
+.neura-session-model-status { margin-top: 9px; }
+.neura-session-row { position: relative; }
+.neura-session-select { padding-right: 42px; }
+.neura-session-row:hover .neura-session-select { background: var(--shell-hover); }
+.neura-session-row.is-menu-open .neura-session-select { background: var(--shell-hover); }
+.neura-session-pin { display: inline-flex; flex: 0 0 auto; align-items: center; color: var(--app-muted); }
+.neura-session-more { position: absolute; top: 3px; right: 5px; display: grid; width: 30px; height: 30px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 7px; opacity: 0; pointer-events: none; cursor: default; }
+.neura-session-row:hover .neura-session-more, .neura-session-row:focus-within .neura-session-more, .neura-session-row.is-menu-open .neura-session-more, .neura-session-select[aria-current="page"] + .neura-session-more { opacity: 1; pointer-events: auto; }
+.neura-session-more:focus-visible, .neura-split-sidebar-more:focus-visible { outline-offset: -2px; }
+.neura-session-group + .neura-session-group { margin-top: 7px; }
+.neura-session-group h3 { margin: 0 9px 5px; color: var(--app-muted); font-size: 11px; font-weight: 500; line-height: 1.4; }
+.neura-split-sidebar-row { display: flex; height: 36px; gap: 4px; padding: 3px; border-radius: 8px; }
+.neura-split-sidebar-row:not(.is-active):hover { background: var(--shell-hover); }
+.neura-split-sidebar-row.is-active { background: color-mix(in srgb, var(--shell-hover) 25%, transparent); }
+.neura-split-sidebar-slot { position: relative; min-width: 0; flex: 1 1 0; }
+.neura-split-sidebar-select { display: flex; width: 100%; height: 30px; align-items: center; padding: 0 24px 0 6px; color: var(--app-nav-text); background: transparent; border: 0; border-radius: 6px; text-align: left; font-size: 13px; font-weight: 500; cursor: default; }
+.neura-split-sidebar-select > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-split-sidebar-select:hover { background: color-mix(in srgb, var(--shell-hover) 35%, transparent); }
+.neura-split-sidebar-select:active { background: var(--shell-pressed); }
+.neura-split-sidebar-slot.is-focused .neura-split-sidebar-select { background: color-mix(in srgb, var(--shell-hover) 75%, transparent); color: var(--app-text); }
+.neura-split-sidebar-select:focus-visible { outline-offset: -2px; }
+.neura-split-sidebar-more { position: absolute; top: 2px; right: 2px; display: grid; width: 24px; height: 26px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 5px; opacity: 0; pointer-events: none; cursor: default; }
+.neura-split-sidebar-slot:hover .neura-split-sidebar-more, .neura-split-sidebar-slot:focus-within .neura-split-sidebar-more, .neura-split-sidebar-slot.is-menu-open .neura-split-sidebar-more { opacity: 1; pointer-events: auto; }
+.neura-session-row.is-drag-source, .neura-split-sidebar-slot.is-drag-source { opacity: 0; }
+.neura-session-row .neura-session-select .neura-sidebar-row-label, .neura-session-row .neura-session-pin { transition: opacity 100ms ease-out; }
+.neura-session-row.is-drag-target .neura-session-select .neura-sidebar-row-label, .neura-session-row.is-drag-target .neura-session-pin { opacity: 0; }
+.neura-session-row.is-drag-target .neura-session-more { opacity: 0; pointer-events: none; }
+.neura-session-drag-layer { position: absolute; z-index: 11; inset: 0; overflow: hidden; pointer-events: none; }
+.neura-drag-row-preview { position: absolute; background: color-mix(in srgb, var(--shell-hover) 25%, transparent); border-radius: 8px; }
+.neura-drag-preview-slot { position: absolute; top: 3px; left: 3px; display: flex; height: calc(100% - 6px); align-items: center; padding: 0 6px; overflow: hidden; color: var(--app-text); background: color-mix(in srgb, var(--shell-hover) 75%, transparent); border-radius: 6px; font-size: 13px; font-weight: 500; }
+.neura-drag-preview-slot.is-empty { background: color-mix(in srgb, var(--shell-hover) 35%, transparent); }
+.neura-drag-preview-slot > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-drag-pane-preview { position: absolute; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 12px; overflow: hidden; color: var(--app-text); background: color-mix(in srgb, var(--app-selected) 76%, transparent); border: 1.5px solid var(--app-muted); border-radius: 12px; box-shadow: var(--peek-shadow); font-size: 13px; font-weight: 600; }
+.neura-drag-pane-preview > svg { flex: 0 0 auto; }
+.neura-drag-pane-preview > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-session-drag-ghost { position: absolute; top: 0; left: 0; display: flex; align-items: center; padding: 0 9px; overflow: hidden; color: var(--app-text); background: var(--app-selected); border: 1px solid color-mix(in srgb, var(--app-muted) 35%, transparent); border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.18); font-size: 14px; font-weight: 500; transition: opacity 100ms linear; }
+:root[data-theme="dark"] .neura-session-drag-ghost { box-shadow: 0 4px 10px rgba(0,0,0,.45); }
+.neura-session-drag-ghost.is-slot { padding: 0 6px; font-size: 13px; }
+.neura-session-drag-ghost > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-session-menu { position: absolute; z-index: 12; width: 220px; padding: 9px; overflow-x: hidden; overflow-y: auto; color: var(--app-text); background: var(--app-content); border-radius: 19px; box-shadow: 0 7px 22px rgba(0,0,0,.12); animation: neura-menu-in 120ms ease-out both; }
+:root[data-theme="dark"] .neura-session-menu, .theme-reveal-fallback[data-theme="dark"] .neura-session-menu { box-shadow: 0 7px 22px rgba(0,0,0,.32); }
+.neura-session-menu, .neura-session-dialog { --neura-danger: #A8423B; }
+:root[data-theme="dark"] .neura-session-menu, :root[data-theme="dark"] .neura-session-dialog, .theme-reveal-fallback[data-theme="dark"] .neura-session-menu, .theme-reveal-fallback[data-theme="dark"] .neura-session-dialog { --neura-danger: #D17E78; }
+.theme-reveal-fallback[data-theme="light"] .neura-session-menu, .theme-reveal-fallback[data-theme="light"] .neura-session-dialog { --neura-danger: #A8423B; }
+.neura-session-menu button { display: flex; width: 100%; height: 36px; align-items: center; gap: 10px; padding: 0 9px; color: var(--app-text); background: transparent; border: 0; border-radius: 11px; text-align: left; font-size: 14px; cursor: default; }
+.neura-session-menu button > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-session-menu button:hover { background: var(--shell-hover); }
+.neura-session-menu button:active { background: var(--shell-pressed); }
+.neura-session-menu button[aria-disabled="true"] { opacity: .5; cursor: not-allowed; }
+.neura-session-menu button[aria-disabled="true"]:hover, .neura-session-menu button[aria-disabled="true"]:active { background: transparent; }
+.neura-session-menu button.is-destructive { color: var(--neura-danger); }
+.neura-session-menu button.is-destructive:hover { background: var(--shell-hover); }
+@keyframes neura-menu-in { from { opacity: 0; transform: scale(.98); } to { opacity: 1; transform: scale(1); } }
+
+.neura-session-dialog { position: fixed; inset: 0; width: min(540px, calc(100vw - 24px)); max-width: none; max-height: min(70vh, 600px); margin: auto; padding: 0; overflow: hidden; color: var(--app-text); background: var(--app-secondary); border: 0; border-radius: 19px; box-shadow: var(--settings-shadow); opacity: 0; transform: scale(.985); transition: opacity 140ms ease, transform 140ms ease; }
+.neura-session-dialog[open] { display: flex; flex-direction: column; }
+.neura-session-dialog.is-action { width: min(400px, calc(100vw - 24px)); }
+.neura-session-dialog.is-search { background: var(--app-content); border-radius: 22px; box-shadow: 0 16px 48px rgba(0,0,0,.14), 0 3px 12px rgba(0,0,0,.06); }
+:root[data-theme="dark"] .neura-session-dialog.is-search, .theme-reveal-fallback[data-theme="dark"] .neura-session-dialog.is-search { box-shadow: 0 16px 48px rgba(0,0,0,.32), 0 3px 12px rgba(0,0,0,.16); }
+.neura-session-dialog.is-open { opacity: 1; transform: scale(1); }
+.neura-session-dialog.is-closing { opacity: 0; transform: scale(.985); pointer-events: none; }
+.neura-session-dialog:focus { outline: none; }
+.neura-session-dialog::backdrop { background: var(--settings-overlay); backdrop-filter: blur(8px) saturate(.82); -webkit-backdrop-filter: blur(8px) saturate(.82); }
+.neura-session-dialog.is-search::backdrop { background: color-mix(in srgb, var(--settings-overlay) 75%, transparent); backdrop-filter: blur(4px) saturate(.95); -webkit-backdrop-filter: blur(4px) saturate(.95); }
+.neura-session-search { display: flex; min-height: 46px; flex: 0 0 auto; align-items: center; gap: 11px; padding: 3px 14px; color: var(--app-muted); box-shadow: inset 0 -1px var(--app-segment); }
+.neura-session-search input { width: 100%; min-width: 0; height: 40px; flex: 1; padding: 0; color: var(--app-text); background: transparent; border: 0; outline: none; font: inherit; font-size: 15px; }
+.neura-session-search input::placeholder { color: var(--app-muted); }
+.neura-session-search input::-webkit-search-cancel-button { display: none; }
+html:not([data-input-modality="pointer"]) .neura-session-search.is-input-focused { outline: 1px solid var(--app-muted); outline-offset: -2px; }
+.neura-session-search button { display: grid; width: 28px; height: 28px; flex: 0 0 28px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 50%; cursor: default; }
+.neura-session-search button:hover { background: var(--shell-hover); }
+.neura-session-search-results { min-height: 0; max-height: min(55vh, 500px); overflow-x: hidden; overflow-y: auto; padding: 4px 8px 10px; }
+.neura-search-group + .neura-search-group { margin-top: 6px; }
+.neura-search-group h2 { margin: 4px 11px 5px; color: var(--app-muted); font-size: 11px; font-weight: 500; }
+.neura-search-result { display: flex; width: 100%; min-height: 40px; align-items: center; gap: 10px; padding: 5px 11px; color: var(--app-text); background: transparent; border: 0; border-radius: 10px; text-align: left; font-size: 14px; cursor: default; }
+.neura-search-result:hover { background: var(--shell-hover); }
+.neura-search-result:active { background: var(--shell-pressed); }
+.neura-search-result[aria-current="page"] { background: var(--app-selected); }
+.neura-search-result > .neura-home-icon { color: var(--app-icon); }
+.neura-search-result > .neura-home-icon:last-child { color: var(--app-muted); opacity: .75; }
+.neura-search-result-text { display: flex; min-width: 0; flex: 1 1 auto; flex-direction: column; gap: 1px; }
+.neura-search-result-text > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-search-result small { overflow: hidden; color: var(--app-muted); font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.neura-search-empty { display: flex; min-height: 76px; flex-direction: column; align-items: center; justify-content: center; gap: 7px; margin: 0; padding: 14px 11px 16px; color: var(--app-muted); font-size: 13px; text-align: center; }
+.neura-session-action-form { display: flex; flex-direction: column; gap: 15px; padding: 22px; }
+.neura-session-action-form h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.neura-session-action-form p { margin: 0; color: var(--app-nav-text); font-size: 13px; line-height: 1.4; }
+.neura-session-action-form input { width: 100%; height: 38px; padding: 0 10px; color: var(--app-text); background: var(--app-content); border: 0; border-radius: 8px; font: inherit; font-size: 14px; }
+.neura-session-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
+.neura-session-dialog-actions button { min-width: 76px; height: 34px; padding: 0 12px; color: var(--app-text); background: var(--app-segment); border: 0; border-radius: 8px; font-size: 13px; cursor: default; }
+.neura-session-dialog-actions button:hover { background: var(--app-selected); }
+.neura-session-dialog-actions button:disabled { opacity: .5; cursor: not-allowed; }
+.neura-session-dialog-actions button.is-destructive { color: var(--neura-danger); }
+@media (prefers-reduced-motion: reduce) { .neura-session-menu { animation: none; } .neura-session-dialog { transition: none; } }

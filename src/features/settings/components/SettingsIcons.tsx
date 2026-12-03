@@ -1,17 +1,16 @@
 import "material-symbols/rounded.css";
 
-export type SettingsIconName = "account" | "appearance" | "keyboard" | "documentation" | "search" | "close" | "settings" | "lightMode" | "darkMode";
+export type SettingsIconName = "account" | "appearance" | "keyboard" | "about" | "search" | "close" | "settings" | "sidebar";
 
 const symbols: Record<SettingsIconName, string> = {
   account: "account_circle",
   appearance: "palette",
   keyboard: "keyboard",
-  documentation: "menu_book",
+  about: "info",
   search: "search",
   close: "close",
   settings: "settings",
-  lightMode: "light_mode",
-  darkMode: "dark_mode",
+  sidebar: "view_sidebar",
 };
 
 export function SettingsIcon({ name, size = 18, selected = false }: { name: SettingsIconName; size?: number; selected?: boolean }) {

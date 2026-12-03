@@ -17,6 +17,7 @@
         "height": 600,
         "minWidth": 500,
         "minHeight": 300,
+        "dragDropEnabled": false,
         "decorations": true,
         "transparent": true,
         "backgroundColor": "#00000000"

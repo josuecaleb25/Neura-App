@@ -37,6 +37,6 @@ export function sidebarTogglePosition(card: Rect, peek: Rect | null) {
   const contentLeadingEdge = Math.max(card.x, peek ? peek.x + peek.width : card.x);
   return {
     left: contentLeadingEdge + SIDEBAR_TOGGLE_CENTER_X - CARD_INSET - SIDEBAR_TOGGLE_PLATE / 2,
-    top: SIDEBAR_TOGGLE_CENTER_Y - SIDEBAR_TOGGLE_PLATE / 2,
+    top: Math.max(card.y, SIDEBAR_TOGGLE_CENTER_Y - SIDEBAR_TOGGLE_PLATE / 2),
   };
 }

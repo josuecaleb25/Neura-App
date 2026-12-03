@@ -1,0 +1,93 @@
+.neura-identification-view { display: flex; width: 100%; height: 100%; min-height: 0; flex-direction: column; overflow: hidden; container-type: inline-size; animation: neura-session-enter 140ms ease-out both; }
+@keyframes neura-session-enter { from { opacity: 0; } to { opacity: 1; } }
+.neura-identification-empty-scroll { display: flex; min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; }
+.neura-identification-empty { display: flex; width: min(100%, 660px); flex-direction: column; align-items: center; margin: auto; padding: 24px 20px; text-align: center; }
+.neura-identification-empty > .neura-home-icon { margin-bottom: 14px; color: var(--app-icon); }
+.neura-identification-empty h1 { margin: 0; color: var(--app-text); font-size: 27px; font-weight: 500; line-height: 1.25; letter-spacing: -.02em; }
+.neura-identification-empty > p { margin: 8px 0 0; color: var(--app-nav-text); font-size: 14px; line-height: 1.4; }
+.neura-image-composer { width: min(100%, 660px); min-height: 112px; padding: 15px; background: var(--app-secondary); border-radius: 22px; text-align: left; }
+.neura-identification-empty .neura-image-composer { margin-top: 29px; }
+.neura-image-composer.is-dragging { background: var(--app-selected); }
+.neura-composer-prompt { display: flex; min-height: 38px; align-items: flex-start; gap: 9px; color: var(--app-muted); font-size: 14px; }
+.neura-composer-prompt .neura-home-icon { margin-top: 1px; }
+.neura-composer-controls { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.neura-file-input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+.neura-composer-add { display: inline-flex; height: 34px; align-items: center; gap: 5px; padding: 0 11px; color: var(--app-text); background: var(--app-segment); border: 0; border-radius: 999px; font-size: 13px; cursor: default; }
+.neura-composer-add:hover { background: var(--app-selected); }
+.neura-composer-add:active { background: var(--settings-indicator); }
+.neura-composer-camera { display: inline-grid; width: 34px; height: 34px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 50%; cursor: default; }
+.neura-composer-camera:hover { background: var(--app-segment); }
+.neura-composer-identify { display: inline-grid; width: 36px; height: 36px; place-items: center; margin-left: auto; padding: 0; color: var(--app-content); background: var(--app-text); border: 0; border-radius: 50%; opacity: .48; cursor: not-allowed; }
+.neura-composer-identify .neura-home-icon { width: 20px; height: 20px; }
+.neura-composer-identify:not(:disabled) { opacity: 1; cursor: default; }
+.neura-composer-identify:not(:disabled):hover { background: var(--app-nav-text); }
+.neura-composer-identify:not(:disabled):active { background: var(--app-muted); }
+.neura-composer-error { margin: 5px 0 0; color: var(--app-nav-text); font-size: 12px; }
+.neura-pending-images { display: flex; flex-wrap: wrap; gap: 6px; margin: 7px 0; }
+.neura-pending-image { display: flex; min-width: 0; max-width: 100%; align-items: center; gap: 6px; padding: 3px 5px; color: var(--app-nav-text); background: var(--app-segment); border-radius: 8px; font-size: 11px; }
+.neura-pending-image img { width: 27px; height: 27px; object-fit: cover; border-radius: 5px; }
+.neura-pending-image span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-pending-image button { display: grid; width: 20px; height: 20px; flex: 0 0 20px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 5px; }
+.neura-identification-history { min-height: 0; flex: 1; overflow-x: hidden; overflow-y: auto; }
+.neura-identification-column { width: min(100%, 740px); margin: 0 auto; padding: 24px 20px; }
+.neura-identification-entry + .neura-identification-entry { margin-top: 30px; }
+.neura-image-attachment { display: flex; width: fit-content; max-width: min(300px, 80%); flex-direction: column; align-items: flex-end; margin: 0 0 0 auto; }
+.neura-image-attachment img { display: block; max-width: 100%; max-height: 240px; object-fit: contain; border-radius: 14px; }
+.neura-image-attachment figcaption { display: flex; width: 100%; min-width: 0; align-items: center; justify-content: flex-end; gap: 7px; margin-top: 7px; color: var(--app-muted); font-size: 12px; }
+.neura-image-attachment figcaption span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.neura-image-attachment figcaption button { display: grid; width: 24px; height: 24px; flex: 0 0 24px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 6px; cursor: default; }
+.neura-image-attachment figcaption button:hover { background: var(--shell-hover); }
+.neura-identification-result { max-width: 480px; margin-top: 23px; color: var(--app-text); }
+.neura-result-kicker { display: flex; align-items: center; gap: 7px; color: var(--app-nav-text); font-size: 13px; }
+.neura-identification-result h2 { margin: 8px 0 0; font-size: 19px; font-weight: 550; }
+.neura-identification-result p { margin: 6px 0 0; color: var(--app-muted); font-size: 13px; line-height: 1.4; }
+.neura-confidence-list { display: grid; gap: 12px; margin-top: 18px; }
+.neura-confidence-label { display: flex; justify-content: space-between; gap: 12px; color: var(--app-nav-text); font-size: 12px; }
+.neura-confidence-track { height: 5px; margin-top: 5px; overflow: hidden; background: var(--app-segment); border-radius: 999px; }
+.neura-confidence-track span { display: block; height: 100%; background: var(--app-nav-text); border-radius: inherit; }
+.neura-result-actions { display: flex; gap: 5px; margin-top: 14px; }
+.neura-result-actions button { display: grid; width: 28px; height: 28px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 7px; cursor: default; }
+.neura-result-actions button:hover { background: var(--shell-hover); }
+.neura-reply { max-width: min(100%, 540px); margin-top: 22px; color: var(--app-text); }
+.neura-reply-brand { display: flex; height: 25px; align-items: center; gap: 7px; font-size: 13px; }
+.neura-reply-brand strong { font-weight: 600; }
+.neura-reply-logo { display: block; width: 24px; height: 24px; flex: 0 0 24px; }
+.neura-reply-logo .neura-logo { width: 48px; height: 48px; margin: 0; transform: scale(.5); transform-origin: left top; }
+.neura-reply-intro { margin: 10px 0 0; color: var(--app-text); font-size: 14px; line-height: 1.5; }
+.neura-reply-error { margin: 7px 0 0; color: var(--app-nav-text); font-size: 12px; }
+.neura-reply-pulse { display: inline-block; width: 5px; height: 5px; margin-left: 7px; vertical-align: middle; background: var(--app-muted); border-radius: 50%; animation: neura-reply-pulse 1.2s ease-in-out infinite; }
+@keyframes neura-reply-pulse { 50% { opacity: .35; } }
+.neura-reply-cancel { margin-top: 9px; padding: 4px 0; color: var(--app-nav-text); background: transparent; border: 0; font-size: 12px; cursor: default; }
+.neura-reply-cancel:hover { color: var(--app-text); }
+.neura-identification-result { max-width: 480px; margin-top: 14px; padding: 13px 14px; background: var(--app-secondary); border-radius: 12px; }
+.neura-identification-result h2 { font-size: 16px; }
+.neura-result-confidence { display: grid; grid-template-columns: 1fr auto; gap: 5px 8px; margin-top: 12px; color: var(--app-nav-text); font-size: 12px; }
+.neura-result-confidence strong { font-weight: 550; }
+.neura-result-confidence .neura-confidence-track { grid-column: 1 / -1; margin-top: 0; }
+.neura-result-expand { display: flex; width: 100%; justify-content: space-between; align-items: center; margin-top: 12px; padding: 6px 0 0; color: var(--app-nav-text); background: transparent; border: 0; text-align: left; font-size: 12px; cursor: default; }
+.neura-result-expand:hover { color: var(--app-text); }
+.neura-confidence-list { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--app-segment); }
+.neura-identification-bottom { flex: 0 0 auto; width: min(100%, 700px); margin: 0 auto; padding: 8px 20px 17px; }
+.neura-identification-bottom .neura-image-composer { margin: 0 auto; }
+@container (max-width: 430px) {
+  .neura-identification-empty { padding: 20px 14px; }
+  .neura-identification-column { padding: 18px 14px; }
+  .neura-identification-bottom { padding: 8px 14px 13px; }
+  .neura-image-attachment { max-width: min(260px, 85%); }
+}
+@media (prefers-reduced-motion: reduce) { .neura-identification-view, .neura-reply-pulse { animation: none; } }
+.neura-camera-popover { position: fixed; z-index: 1000; top: 50%; left: 50%; width: min(360px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow-y: auto; padding: 14px; transform: translate(-50%, -50%); color: var(--app-text); background: var(--app-content); border: 1px solid var(--app-segment); border-radius: 16px; box-shadow: var(--peek-shadow); }
+.neura-camera-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 11px; }
+.neura-camera-header h2 { margin: 0; font-size: 15px; font-weight: 550; }
+.neura-camera-header button { display: grid; width: 28px; height: 28px; place-items: center; padding: 0; color: var(--app-icon); background: transparent; border: 0; border-radius: 7px; }
+.neura-camera-header button:hover { background: var(--shell-hover); }
+.neura-camera-preview { display: block; width: 100%; max-height: min(48dvh, 330px); aspect-ratio: 4 / 3; object-fit: contain; background: var(--app-secondary); border-radius: 11px; }
+.neura-camera-device { display: flex; align-items: center; gap: 9px; margin-top: 10px; color: var(--app-nav-text); font-size: 12px; }
+.neura-camera-device select { min-width: 0; flex: 1; padding: 6px; color: var(--app-text); background: var(--app-secondary); border: 0; border-radius: 7px; }
+.neura-camera-message { margin: 10px 0 0; color: var(--app-nav-text); font-size: 12px; line-height: 1.4; }
+.neura-camera-shutter { display: grid; width: 43px; height: 43px; place-items: center; margin: 14px auto 0; padding: 0; background: transparent; border: 2px solid var(--app-text); border-radius: 50%; }
+.neura-camera-shutter span { width: 31px; height: 31px; background: var(--app-text); border-radius: 50%; }
+.neura-camera-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 11px; }
+.neura-camera-actions button { min-height: 31px; padding: 0 10px; color: var(--app-text); background: var(--app-segment); border: 0; border-radius: 8px; font-size: 12px; }
+.neura-camera-actions button:hover { background: var(--app-selected); }
+@media (max-width: 500px) { .neura-camera-popover { padding: 11px; } .neura-camera-preview { max-height: 42dvh; } }
